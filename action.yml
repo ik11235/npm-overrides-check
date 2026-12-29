@@ -1,0 +1,13 @@
+name: npm overrides check
+description: Find entries in package.json overrides that are no longer needed
+inputs:
+  directory:
+    description: Directory that contains package.json and package-lock.json
+    default: "."
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DIRECTORY: ${{ inputs.directory }}
+      run: node "$GITHUB_ACTION_PATH/check-overrides.mjs" "$DIRECTORY"

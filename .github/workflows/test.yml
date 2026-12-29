@@ -1,0 +1,24 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test
+      - name: Create a sample project
+        run: |
+          mkdir sample
+          echo '{"dependencies":{"cheerio":"1.2.0"},"overrides":{"cheerio":{"parse5":"^8.1.1"}}}' > sample/package.json
+      - name: Run as an action
+        uses: ./
+        with:
+          directory: sample
